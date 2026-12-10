@@ -1,42 +1,26 @@
 #!/bin/sh
-#
-# Gradle start up script for UN*X
-#
-# Important for running:
-# (1) You need a POSIX-compliant shell to run this script. If your /bin/sh is
-#     noncompliant, but you have some other compliant shell such as ksh or
-#     bash, then to run this script, type that shell name before the whole
-#     command line, like:
-#
-#           ksh gradlew
-#
-#     Busybox and similar reduced shells will NOT work, because this script
-#     requires all of these POSIX shell features:
-#         * functions;
-#         * expansions «$var», «${var}», «${var:-default}», «${var+default}»,
-#           «${var#prefix}», «${var%suffix}», and «$( cmd )»;
-#         * compound commands having a testable exit status;
-#         * case «in»; for «in»; if «then»; while «do»; done;
-#         * command substitution;
-#         * built-in commands «cd», «echo», «exec», «exit», «export», «read»,
-#           «set», «shift», «test», «trap», «unset», «wait»;
-#         * ability to change the working directory.
-#
-# (2) You need to have a Java JDK or JRE installed and on your PATH. This
-#     script will try to find the Java executable using the following order:
-#         a. The JAVA_HOME environment variable.
-#         b. The "java" executable on the PATH.
-#         c. The "/usr/libexec/java_home" command (macOS).
-#     If you don't have a JDK or JRE installed, you can download one from
-#     https://adoptium.net/
-#
-# (3) This script uses the "exec" command to replace the shell process with
-#     the Java process. If you are running in a restricted environment that
-#     doesn't allow "exec", you can comment out the "exec" line and uncomment
-#     the "java" line below it, but this may cause issues with signal handling.
 
-# Add default JVM options here. You can also use JAVA_OPTS and GRADLE_OPTS to
-# pass JVM options to this script.
+# Resolve links: $0 may be a link
+PRG="$0"
+# Need this for relative symlinks.
+while [ -h "$PRG" ] ; do
+    ls=`ls -ld "$PRG"`
+    link=`expr "$ls" : '.*-> \(.*\)$'`
+    if expr "$link" : '/.*' > /dev/null; then
+        PRG="$link"
+    else
+        PRG=`dirname "$PRG"`/"$link"
+    fi
+done
+SAVED="`pwd`"
+CDPATH=""
+cd "`dirname \"$PRG\"`/" >/dev/null
+APP_HOME="`pwd -P`"
+cd "$SAVED" >/dev/null
+
+APP_BASE_NAME=`basename "$0"`
+
+# Add default JVM options here. You can also use JAVA_OPTS and GRADLE_OPTS to pass JVM options to this script.
 DEFAULT_JVM_OPTS='"-Xmx64m" "-Xms64m"'
 
 # Use the maximum available, or set MAX_FD != -1 to use that value.
@@ -97,52 +81,8 @@ Please set the JAVA_HOME variable in your environment to match the
 location of your Java installation."
 fi
 
-# Increase the maximum file descriptors if we can.
-if [ "$cygwin" = "false" -a "$darwin" = "false" -a "$nonstop" = "false" ] ; then
-    MAX_FD_LIMIT=$(ulimit -H -n)
-    if [ $? -eq 0 ] ; then
-        if [ "$MAX_FD" = "maximum" -o "$MAX_FD" = "max" ] ; then
-            MAX_FD="$MAX_FD_LIMIT"
-        fi
-        ulimit -n $MAX_FD
-        if [ $? -ne 0 ] ; then
-            warn "Could not set maximum file descriptor limit: $MAX_FD"
-        fi
-    else
-        warn "Could not query maximum file descriptor limit: $MAX_FD_LIMIT"
-    fi
-fi
-
-# For Darwin, add options to specify how the application appears in the dock
-if [ "$darwin" = "true" ] ; then
-    GRADLE_OPTS="$GRADLE_OPTS \"-Xdock:name=Gradle\" \"-Xdock:icon=$APP_HOME/media/gradle.icns\""
-fi
-
-# For Cygwin or MSYS, switch paths to Windows format before running java
-if [ "$cygwin" = "true" -o "$msys" = "true" ] ; then
-    APP_HOME=$(cygpath --path --mixed "$APP_HOME")
-    CLASSPATH=$(cygpath --path --mixed "$CLASSPATH")
-    JAVACMD=$(cygpath --unix "$JAVACMD")
-
-    # We build the pattern for arguments to be converted via cygpath
-    ROOTDIRSRAW=""
-    for arg in "$@" ; do
-        CHECK=$(echo "$arg" | egrep "([a-zA-Z]:\\\\.+)")
-        if [ -n "$CHECK" ] ; then
-            ROOTDIRSRAW="$ROOTDIRSRAW $arg"
-        fi
-    done
-    if [ -n "$ROOTDIRSRAW" ] ; then
-        ROOTDIRS=$(cygpath --path --mixed $ROOTDIRSRAW)
-    fi
-fi
-
 # Split up the JVM_OPTS And GRADLE_OPTS values into an array, following the shell quoting and substitution rules
-function splitJvmOpts() {
-    JVM_OPTS=("$@")
-}
-eval splitJvmOpts $DEFAULT_JVM_OPTS $JAVA_OPTS $GRADLE_OPTS
-
-JVM_OPTS[${#JVM_OPTS[*]}]="-Dorg.gradle.appname=$APP_BASE_NAME"
+eval set -- $DEFAULT_JVM_OPTS $JAVA_OPTS $GRADLE_OPTS
+JVM_OPTS=("$@")
 
 exec "$JAVACMD" "${JVM_OPTS[@]}" -classpath "$CLASSPATH" org.gradle.wrapper.GradleWrapperMain "$@"
