@@ -43,7 +43,7 @@ jobs:
             echo "No APK found"
             exit 1
           fi
-          apksigner verify --print-certs "$APK_PATH"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$APK_PATH"
           echo "APK verified: $APK_PATH"
 
       - name: Upload APK artifact
