@@ -7,4 +7,3 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "MuseJ8"
-plugins { id("com.android.application") version "8.13.2" }
